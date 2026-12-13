@@ -5021,6 +5021,11 @@ public class PackageInstallerSession extends IPackageInstallerSession.Stub {
                 switch (mPackageName) {
                     case PackageId.GMS_CORE_NAME:
                     case PackageId.PLAY_STORE_NAME: {
+                        var ps = pmi.getPackageStateInternal(mPackageName);
+                        if (ps != null && ps.isPrivileged()) {
+                            break;
+                        }
+
                         if (isInstallerPlayStore) {
                             // lock that is held at this point is per-session lock, call into
                             // PackageManager is safe
